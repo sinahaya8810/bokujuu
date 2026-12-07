@@ -143,7 +143,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
 </div>
 
 <div id="select" class="screen hide">
- <div class="head"><button class="brush small" id="sBack">戻る</button><h2>巻物 ― 百の試練</h2><button class="brush small red" id="sHelp">遊び方</button></div>
+ <div class="head"><button class="brush small" id="sBack">戻る</button><h2>巻物 ― 百二十の試練</h2><button class="brush small red" id="sHelp">遊び方</button></div>
  <div id="chapters"></div>
 </div>
 
@@ -308,7 +308,11 @@ const CHAPTERS=[
  {t:'第九巻　朱印連鎖',s:'三〜四種の朱印を順に作用させる。',
   tip:'<b>朱印連鎖</b><br>一本の道で「浮」「炎」「水」「雷」のうち三〜四種を順番に使う。どの仕掛けにどの印かを見極めよう。'},
  {t:'第十巻　総決算',s:'全ての技を総動員する、師範の試練。',
-  tip:'<b>総決算</b><br>遠近・濃淡・振り子・硯・四つの朱印。朱印に余りは無い。一手ずつ確かめて進もう。'}
+  tip:'<b>総決算</b><br>遠近・濃淡・振り子・硯・四つの朱印。朱印に余りは無い。一手ずつ確かめて進もう。'},
+ {t:'第十一巻　吊り足場',s:'地面は無い。天の輪から紐で足場を吊るして渡る。',
+  tip:'<b>吊り足場</b><br>ここから先は地面が無く、上から吊られた輪だけ。<br>・輪から<b>素早く下へ</b>（淡墨の紐）→指を離さず<b>ゆっくり</b>横へ（濃墨の板）で、紐で吊った足場になる。<br>・板の端に紐が付いていると傾く。<b>逆T字</b>（紐の先でゆっくり少し下へ＝軸→左→右）にすると水平に安定する。<br>・二つの輪をU字（紐→板→紐）でつなげば揺れにくい吊り橋。<br>・足場の高さを変えて吊れば階段になる。'},
+ {t:'第十二巻　天空の試練',s:'吊り足場と全ての技を組み合わせる、最後の巻。',
+  tip:'<b>天空の試練</b><br>吊り足場・振り子・朱印を組み合わせる。どの輪に何を吊るすか、墨の配分を先に考えよう。'},
 ];
 
 const HAND={
@@ -361,10 +365,30 @@ const HAND={
 24:{name:'宙吊りの振り子',ink:12,seals:{fu:2},mods:[['gap',{w:7}],['floatAnchor',{}]],
  hint:'引いて橋を架け、「浮」の支点から一筆の振り子を。'},
 25:{name:'浮の総仕上げ',ink:10,seals:{fu:6},mods:[['floatSteps',{w:11}],['stone',{amt:8}],['floatAnchor',{}],['up',{h:3}]],
- hint:'飛び石、支点、坂。浮の印は限られている。'}
+ hint:'飛び石、支点、坂。浮の印は限られている。'},
+101:{name:'二つの輪',ink:7,mods:[['skyU',{w:7,hy:3.5}]],
+ hint:'地面が無い。左の輪から<b>素早く下へ</b>紐を引き、指を離さず<b>ゆっくり右へ</b>板を描き、右の輪の下で<b>素早く上へ</b>払って輪に届かせる。U字の吊り橋になる。'},
+102:{name:'逆T字',ink:6,mods:[['skyT',{w:6,hy:3.5}]],
+ hint:'輪は一つ。輪から素早く下へ紐→そのまま<b>ゆっくり少し下へ（軸）</b>→<b>左へ</b>→<b>右へ折り返して</b>逆T字を描く。軸の無いL字だと板が傾いて立てない。'},
+103:{name:'吊り階段',ink:11,mods:[['skyStairs',{n:2,rise:1.3}]],
+ hint:'輪ごとに逆T字の足場を吊るす。次の足場は少し高くなるよう、紐の長さを調整しよう。'},
+104:{name:'高低の輪',ink:10,mods:[['skyT',{w:6.4,hy:3.2,dy:1}],['skyT',{w:6.8,hy:4.4,dy:-1}]],
+ hint:'向こう岸の高さが変わる。足場の高さは紐の長さで決まる。跳び移れる高さに吊ろう。'},
+105:{name:'宙の硯',ink:7,mods:[['skyU',{w:9,hy:4}],['stone',{amt:6}],['skyT',{w:6.5,hy:3}]],
+ hint:'墨は吊り橋一つ分。島の硯で補給してから逆T字を。画面を引いて描けば墨が浮く。'},
+106:{name:'長い吊り階段',ink:14,mods:[['skyStairs',{n:3,rise:1.4}]],
+ hint:'三段の吊り階段。下の段から順に。跳び乗ると足場が揺れるので、揺れが収まってから次へ。'},
+107:{name:'宙の壁',ink:11,mods:[['skyT',{w:6}],['crackHook',{}]],
+ hint:'逆T字で渡り、島のひび壁は輪からの一筆の振り子で壊す（灰色の区域には描けない）。'},
+108:{name:'炎の昇り',ink:10,seals:{en:2},mods:[['skyU',{w:8,hy:3.5}],['updraft',{h:6.5}]],
+ hint:'U字の吊り橋で渡った先は高い崖。崖の下の島に墨を置き「炎」で燃やして上昇気流に乗ろう。吊り橋を燃やしてはいけない。'},
+109:{name:'遠い輪',ink:9,mods:[['skyU',{w:13,hy:5.5}]],
+ hint:'輪が遠く高い。そのままでは墨が足りない。画面を大きく引いて描けば、少ない墨で長い紐と板になる。'},
+110:{name:'吊りの試し',ink:16,mods:[['skyT',{w:6.2}],['skyStairs',{n:2,rise:1.4}],['stone',{amt:6}],['crackHook',{}],['skyU',{w:10,hy:4}]],
+ hint:'逆T字、吊り階段、振り子、U字。墨の配分を先に考えよう。'}
 };
 
-const MHINT={up:'段差：斜めに線を引いて坂に（画面を引いて描けば墨が節約できる）',gap:'谷：ピンチで画面を引き、向こう岸まで橋を描く',
+const MHINT={skyT:'吊り足場：輪から素早く下へ紐→止めずにゆっくり少し下（軸）→左→右と「逆T字」に。軸があると傾かない',skyU:'二つの輪：輪から素早く下へ紐→ゆっくり横に板→素早く上へ紐で隣の輪へ（U字の吊り橋）',skyStairs:'吊り階段：輪ごとに逆T字の足場を吊るし、少しずつ高く',pillars:'柱の連なり：柱から柱へ斜めの橋を架けて登る（引ける倍率に限りあり）',up:'段差：斜めに線を引いて坂に（画面を引いて描けば墨が節約できる）',gap:'谷：ピンチで画面を引き、向こう岸まで橋を描く',
  slot:'細い隙間の踏板：ピンチで寄って細く描いて差し込む',pit:'くぼみの踏板：ゆっくり描いた濃墨の塊を落とす',pitM:'くぼみの踏板：墨の塊を落とす',
  crackHook:'ひびの壁：輪から素早く払って紐→止めずにゆっくり重り（一筆）。振り子で壊す（灰色の区域には描けない）',ropeBridge:'吊り橋：輪から輪へ素早く一筆。乗りすぎると千切れる',
  floatSteps:'大きな谷：「浮」を選んで小さな足場を描き、飛び石に',floatAnchor:'輪の無いひび壁：「浮」で空中に点→そこから一筆の振り子',
@@ -375,12 +399,24 @@ const MHINT={up:'段差：斜めに線を引いて坂に（画面を引いて描
 /* ---------------- ビルダー（モジュール） ---------------- */
 function newB(c){return{c,x:0,top:0,rects:[],items:[],cps:[],need:{ink:0,fu:0,en:0,sui:0,rai:0},hints:[],ids:0,tops:[0],stoneTotal:0}}
 function rect(b,x,y,w,h,k){b.rects.push({x,y,w,h,k:k||'rock'})}
-function ground(b,len){rect(b,b.x,b.top-14,len,14,'rock');b.x+=len;b.tops.push(b.top)}
+function ground(b,len){rect(b,b.x,b.top-(b.sky?1.6:14),len,b.sky?1.6:14,'rock');b.x+=len;b.tops.push(b.top)}
 function cp(b){b.cps.push({x:b.x-1.4,y:b.top+.8})}
 function need(b,ink,s,n){b.need.ink+=ink;if(s)b.need[s]+=n}
 function hint(b,k){if(!b.hints.includes(k))b.hints.push(k)}
 function door(b,x,id){b.items.push({t:'door',x,y:b.top,w:.7,h:3.6,id});rect(b,x-.5,b.top+3.6,1.7,40,'ceil')}
 const MODS={
+ // ---- 吊り足場（第十一巻〜）
+ skyT(b,p){ground(b,p.pre||1.6);cp(b);const x0=b.x,hy=p.hy||3.5;b.items.push({t:'hook',x:x0+p.w/2,y:b.top+hy,sky:1});b.x+=p.w;b.top+=p.dy||0;ground(b,p.len||3);
+  need(b,((hy+.3)*.4+3.4*b.c.rc)/b.c.sd+.9);hint(b,'skyT')},
+ skyU(b,p){ground(b,p.pre||1.6);cp(b);const x0=b.x,hy=p.hy||3.5;b.items.push({t:'hook',x:x0+.45,y:b.top+hy,sky:1},{t:'hook',x:x0+p.w-.45,y:b.top+hy,sky:1});b.x+=p.w;ground(b,p.len||3);
+  need(b,(2*(hy+.3)*.4+(p.w-1)*b.c.rc)/b.c.sd+1);hint(b,'skyU')},
+ skyStairs(b,p){ground(b,1.6);cp(b);const x0=b.x,st=3.7;
+  for(let i=0;i<p.n;i++)b.items.push({t:'hook',x:x0+st*(i+1)-.9,y:b.top+p.rise*(i+1)+3.3,sky:1});
+  b.x+=st*(p.n+1)-1.8;b.top+=p.rise*(p.n+1);ground(b,p.len||3);
+  need(b,p.n*((3.6*.4+3.4*b.c.rc)/b.c.sd+.6));hint(b,'skyStairs')},
+ pillars(b,p){ground(b,2);cp(b);
+  for(let i=0;i<=p.n;i++){b.x+=p.g;b.top+=p.r;ground(b,i<p.n?1.4:3);need(b,(Math.hypot(p.g+.8,p.r)+.8)/b.c.sd*b.c.rc+.5)}
+  hint(b,'pillars')},
  flat(b,p){ground(b,p.len||3)},
  down(b,p){ground(b,1);b.top-=p.h;ground(b,p.len||3)},
  stone(b,p){b.items.push({t:'stone',x:b.x+1.6,y:b.top+.9,amt:p.amt});b.stoneTotal+=p.amt;ground(b,p.len||3.5);hint(b,'stone')},
@@ -417,7 +453,7 @@ function needOf(m,c){const t=newB(c);MODS[m[0]](t,m[1]);return t.need.ink}
 /* ---------------- 自動生成（シード固定・構成的にクリア可能） ---------------- */
 const SEALOF={floatSteps:'fu',floatAnchor:'fu',vine:'en',updraft:'en',flame:'sui',grate:'sui',term:'rai'};
 const GNAMES=[[],[],[],['浮雲','空蝉','霞橋','天梯','宙舞'],['焔','狐火','篝火','烽火','灯明'],['滝壺','雫','漣','潮騒','泉'],
- ['稲妻','迅雷','霹靂','雷鳴','紫電'],['節墨','一滴','渇筆','残墨','惜墨'],['遠山','高楼','雲海','天柱','望楼'],['連環','巡り','輪廻','双璧','四季'],['奥義','極意','皆伝','終焉','墨影']];
+ ['稲妻','迅雷','霹靂','雷鳴','紫電'],['節墨','一滴','渇筆','残墨','惜墨'],['遠山','高楼','雲海','天柱','望楼'],['連環','巡り','輪廻','双璧','四季'],['奥義','極意','皆伝','終焉','墨影'],['吊橋','釣瓶','宙吊','天秤','綱渡'],['天空','雲路','虚空','星梯','墨天']];
 const KNUM='壱弐参肆伍陸漆捌玖拾';
 function genDef(n){
  const rng=mulberry32((n*2654435761)>>>0^0x5bd1e995);
@@ -427,16 +463,20 @@ function genDef(n){
  const F={gap:()=>['gap',{w:R(5.5,8.5)}],up:()=>['up',{h:R(2.4,3.6)}],pit:()=>['pit',{heavy:1}],crack:()=>['crackHook',{hh:R(5,6.3)}],
   rope:()=>['ropeBridge',{w:R(6,9)}],slot:()=>['slot',{}],fsteps:()=>['floatSteps',{w:R(10,13.5)}],anchor:()=>['floatAnchor',{}],
   vine:()=>['vine',{wood:rng()<.5}],updraft:()=>['updraft',{h:R(6,7.2)}],flame:()=>['flame',{}],grate:()=>['grate',{wheel:rng()<.5}],
-  term:()=>['term',{d:R(3,5.5)}],tower:()=>['tower',{h:R(7,10)}],biggap:()=>['gap',{w:R(10,14)}]};
+  term:()=>['term',{d:R(3,5.5)}],tower:()=>['tower',{h:ch===8?R(9,12.5):R(7,10)}],biggap:()=>['gap',{w:ch===8?R(13,17):R(10,14)}],
+  pillars:()=>['pillars',{n:2+(lv>=5?1:0),g:R(3.3,4.3),r:R(2,2.7)}],skyT:()=>['skyT',{w:R(5.6,7.2),hy:R(3,4.5),dy:Math.round(R(-1,1.2)*10)/10}],
+  skyU:()=>['skyU',{w:R(8,12.5),hy:R(3.2,5)}],skyStairs:()=>['skyStairs',{n:2+(lv>=6?1:0),rise:R(1.1,1.45)}]};
  const basic=['gap','up','pit','crack','rope','slot'];
- let req=[],fill=basic,cnt=3,margin=1.5,slack=1;
+ let req=[],fill=basic,cnt=3,margin=1.5,slack=1,zMin;
  switch(ch){
   case 3:req=['fsteps','anchor'];cnt=3+(lv>=8?1:0);break;
   case 4:req=[pick(['vine','updraft']),pick(['vine','updraft'])];fill=[...basic,'fsteps','anchor'];cnt=3+(lv>=5?1:0);break;
   case 5:req=[pick(['flame','grate']),pick(['flame','grate'])];fill=[...basic,'vine','updraft','fsteps'];cnt=3+(lv>=5?1:0);break;
   case 6:req=['term',pick(['term','flame','vine'])];fill=[...basic,'grate','updraft','fsteps','anchor'];cnt=3+(lv>=5?1:0);break;
   case 7:fill=['gap','up','slot','pit','crack','rope','biggap'];cnt=4+(lv>=6?1:0);margin=1.1;break;
-  case 8:req=['tower',pick(['biggap','fsteps'])];fill=['tower','biggap','fsteps','up','anchor','updraft','rope'];cnt=3+(lv>=5?1:0);margin=1.4;break;
+  case 8:req=['tower','pillars',pick(['biggap','fsteps'])];fill=['tower','biggap','fsteps','pillars','anchor','updraft','crack'];cnt=4+(lv>=5?1:0);margin=1.18;slack=0;zMin=.6;break;
+  case 12:{const sky=['skyT','skyU','skyStairs'];req=[pick(sky),pick(sky),pick(['crack','updraft','fsteps','vine','anchor'])];fill=[...sky,'skyT','skyU','crack','updraft','fsteps','anchor','vine'];
+   cnt=4+(lv>=4?1:0)+(lv>=8?1:0);margin=lv<5?1.3:1.18;slack=lv<5?1:0;break}
   case 9:{const pool=shuffle(['fsteps','vine','flame','term','updraft','grate','anchor']);const used=new Set();
    for(const m of pool){const s=SEALOF[m];if(!used.has(s)){used.add(s);req.push(m)}if(req.length>=(lv>=5?4:3))break}
    cnt=req.length+1;margin=1.35;break}
@@ -445,17 +485,19 @@ function genDef(n){
  }
  let list=[...req];while(list.length<cnt)list.push(pick(fill));
  if(ch!==9)shuffle(list);
+ if(ch===12){const i=list.findIndex(k=>k.startsWith('sky'));if(i>0){const t=list[0];list[0]=list[i];list[i]=t}}
  const mods=list.map(k=>F[k]());
  if(ch!==7&&mods.length>=4)mods.splice(2,0,['stone',{amt:Math.round(R(3,5))}]);
- return{name:GNAMES[ch][lv%5]+'・'+KNUM[lv],mods,margin,slack,econ:ch===7,gen:true};
+ return{name:GNAMES[ch][lv%5]+'・'+KNUM[lv],mods,margin,slack,econ:ch===7,gen:true,zMin,sky:ch>=11};
 }
 
 function topAtRects(rects,x){let t=-99;for(const r of rects)if(r.k==='rock'&&x>=r.x&&x<=r.x+r.w)t=Math.max(t,r.y+r.h);return t}
 function buildLevel(n){
- const def=n<=25?HAND[n]:genDef(n);
+ const def=(n<=25||HAND[n])?HAND[n]:genDef(n);
+ const sky=n>100;
  const scales=def.scales||['near','mid','far'];
- const c={shade:n>=11,rc:n>=11?1.3:1,sd:scales.includes('near')?2:1};
- const b=newB(c);
+ const c={shade:n>=11,rc:n>=11?1.3:1,sd:def.zMin?1/def.zMin:(scales.includes('near')?2:1)};
+ const b=newB(c);b.sky=sky;
  b.rects.push({x:-1.5,y:-50,w:1.5,h:140,k:'wall'});
  ground(b,5);
  const start={x:1.8,y:b.top+.9};
@@ -464,6 +506,8 @@ function buildLevel(n){
  for(const m of mods)MODS[m[0]](b,m[1]);
  ground(b,7);
  const goal={x:b.x-3.6,y:b.top};
+ let ceilY=null;
+ if(sky){const hy=b.items.filter(i=>i.t==='hook'&&i.sky).map(i=>i.y);if(hy.length){ceilY=Math.max(...hy)+1.3;b.rects.push({x:-1.5,y:ceilY,w:b.x+3,h:40,k:'ceil'})}}
  b.rects.push({x:b.x,y:-50,w:1.5,h:140,k:'wall'});
  if(ink===undefined)ink=Math.ceil(b.need.ink*(def.margin||1.5)+1);
  let seals=def.seals;
@@ -483,7 +527,7 @@ function buildLevel(n){
  const ch=Math.ceil(n/10);
  return{n,ch,name:def.name,hint:def.hint||b.hints.map((k,i)=>`${'①②③④⑤⑥⑦⑧⑨'[i]||'・'} ${MHINT[k]}`).join('<br>'),
   rects,items:b.items,cps:b.cps,start,goal,width:b.x+1.5,minTop,maxTop,killY:minTop-12,ink,seals,scales,shade:c.shade,stoneTotal:b.stoneTotal,
-  hooks:b.items.filter(i=>i.t==='hook'),nodraw:b.items.filter(i=>i.t==='nodraw')};
+  ceilY,zMin:def.zMin,sky,hooks:b.items.filter(i=>i.t==='hook'),nodraw:b.items.filter(i=>i.t==='nodraw')};
 }
 
 /* =========================================================
@@ -496,7 +540,7 @@ const keys={left:false,right:false};
 let jumpQ=false,jumpBuf=0,coyote=0;
 
 function newBody(kind,cls,k,grp){const b={id:++bid,kind,cls,k,parts:[],rest:null,M:0,group:grp?grp.id:0,grp,seals:{},burn:0,elec:false,pinned:false,alive:true,stand:0,born:time};bodies.push(b);if(grp)grp.bodies.push(b);return b}
-function addPart(b,x,y,r,m){const p={id:++pid,x,y,px:x,py:y,r,m,im:1/m,b,up:0,dead:false};b.parts.push(p);parts.push(p);return p}
+function addPart(b,x,y,r,m){const p={id:++pid,x,y,px:x,py:y,r,m,im:1/m,b,up:0,dead:false,i:b.parts.length};b.parts.push(p);parts.push(p);return p}
 function finalizeRigid(b){let M=0,cx=0,cy=0;for(const p of b.parts){M+=p.m;cx+=p.x*p.m;cy+=p.y*p.m}cx/=M;cy/=M;b.M=M;b.rest=b.parts.map(p=>({x:p.x-cx,y:p.y-cy}))}
 function shapeMatch(b){
  const ps=b.parts;if(ps.length<2||b.pinned)return;
@@ -541,7 +585,7 @@ function buildPairs(){
     if(pb.group&&pb.group===qb.group&&pb.kind!=='fluid'&&qb.kind!=='fluid')continue;
     if(p.im===0&&q.im===0)continue;
     if(pb.nocol&&pb.nocol.has(qb.id))continue;
-    const dx=q.x-p.x,dy=q.y-p.y,rr=p.r+q.r+.12;
+    const dx=q.x-p.x,dy=q.y-p.y,rr=p.r+q.r+((pb.kind==='fluid'&&qb.kind==='fluid')?.32:.12);
     if(dx*dx+dy*dy<rr*rr)pairs.push(p,q);
    }
   }
@@ -550,9 +594,15 @@ function buildPairs(){
 function collidePairs(){
  for(let i=0;i<pairs.length;i+=2){
   const a=pairs[i],b=pairs[i+1];let dx=b.x-a.x,dy=b.y-a.y;const rr=a.r+b.r,d2=dx*dx+dy*dy;
-  if(d2>=rr*rr||d2<1e-12)continue;
+  if(d2<1e-12)continue;
+  const ff=a.b.kind==='fluid'&&b.b.kind==='fluid';
+  if(d2>=rr*rr){
+   // 墨水の粘り：少し離れた粒同士は引き合い、ひと塊にまとまる
+   if(ff&&d2<(rr+.3)*(rr+.3)){const d=Math.sqrt(d2),w=a.im+b.im,s=(d-rr)*.018/d/w;a.x+=dx*s*a.im;a.y+=dy*s*a.im;b.x-=dx*s*b.im;b.y-=dy*s*b.im}
+   continue;
+  }
   const d=Math.sqrt(d2),w=a.im+b.im;if(w===0)continue;
-  const soft=(a.b.kind==='fluid'&&b.b.kind==='fluid')?.5:1;
+  const soft=ff?.85:1;
   const s=(rr-d)/d/w*soft;
   a.x-=dx*s*a.im;a.y-=dy*s*a.im;b.x+=dx*s*b.im;b.y+=dy*s*b.im;
  }
@@ -568,7 +618,7 @@ function collideStatic(first,h){
     const v=Math.hypot(p.x-p.px,p.y-p.py)/h;
     if(v>4.2){breakCrack(R.ref);continue}
    }
-   colPR(p,R,fl?.01:.12);
+   colPR(p,R,fl?.03:.12);
   }
  }
 }
@@ -589,33 +639,35 @@ function playerIntegrate(h){
  const acc=P.gr?80:42;P.vx+=clamp(inp*RUN-P.vx,-acc*h,acc*h);
  P.vy+=G*h;if(P.up){P.vy+=P.up*h;if(P.vy>8.5)P.vy=8.5}if(P.vy<-24)P.vy=-24;
  if(jumpBuf>0&&coyote>0){P.vy=JUMPV;jumpBuf=0;coyote=0;AU.jump()}
+ P.py0=P.y;P.lift=Math.abs(P.vx*h)*1.35+.03;
  P.x+=P.vx*h;P.y+=P.vy*h;P.gr=false;P.standB=null;
 }
 function collidePlayer(){
  for(const R of solids){
   const ox=Math.min(P.x+P.hw,R.x1)-Math.max(P.x-P.hw,R.x0);if(ox<=0)continue;
   const oy=Math.min(P.y+P.hh,R.y1)-Math.max(P.y-P.hh,R.y0);if(oy<=0)continue;
-  if(ox<oy){const dir=P.x<(R.x0+R.x1)/2?-1:1;P.x+=dir*ox;if(P.vx*dir<0)P.vx=0}
+  const curb=R.y1-(P.y-P.hh)<.3&&P.y>R.y1&&P.vy<=.5; // 低い段差（島の縁など）は乗り上げる
+  if(ox<oy&&!curb){const dir=P.x<(R.x0+R.x1)/2?-1:1;P.x+=dir*ox;if(P.vx*dir<0)P.vx=0}
   else if(P.y>(R.y0+R.y1)/2){P.y+=oy;if(P.vy<0)P.vy=0;P.gr=true}
   else{P.y-=oy;if(P.vy>0)P.vy=0}
  }
- const bot=P.y-P.hh;
+ // 墨は「上からだけ乗れる」：横や下からはすり抜け、斜面は登れるが垂直な軸や紐をはしごのように登らない
+ const bot=P.y-P.hh,pbot=P.py0-P.hh;
  for(const p of parts){
   const r=p.r;
   if(p.x+r<P.x-P.hw||p.x-r>P.x+P.hw||p.y+r<bot||p.y-r>P.y+P.hh)continue;
   if(p.b.kind==='fluid')continue;
-  const qx=clamp(p.x,P.x-P.hw,P.x+P.hw),qy=clamp(p.y,bot,P.y+P.hh);
-  const dx=qx-p.x,dy=qy-p.y,d2=dx*dx+dy*dy;if(d2>=r*r)continue;
-  const ex=qx-p.x,topP=p.y+Math.sqrt(Math.max(0,r*r-ex*ex));
-  let nx,ny,pen;
-  if(p.y<bot+P.hh*.6&&topP-bot<.5&&topP>bot){nx=0;ny=1;pen=topP-bot}
-  else if(d2>1e-10){const d=Math.sqrt(d2);nx=dx/d;ny=dy/d;pen=r-d}
-  else{nx=0;ny=1;pen=r}
+  const ex=clamp(p.x,P.x-P.hw,P.x+P.hw)-p.x;if(Math.abs(ex)>=r)continue;
+  const topP=p.y+Math.sqrt(r*r-ex*ex),pen=topP-bot;
+  if(pen<=0||pen>.55)continue;
+  if(P.vy>1&&p.y>bot)continue;
+  {const ps=p.b.parts,a=ps[p.i-1]||p,c=ps[p.i+1]||p;if(a!==c){const tx=c.x-a.x,ty=c.y-a.y;if(Math.abs(ty)>Math.abs(tx)*1.43)continue}} // 急な所（縦の軸や紐）には乗れない＝はしご登り防止
   const wp=P.im,wq=p.im*(p.b.kind==='rigid'?.3:1),wt=wp+wq;if(wt===0)continue;
-  const cP=pen*wp/wt,cQ=pen*wq/wt;
-  P.x+=nx*cP;P.y+=ny*cP;p.x-=nx*cQ;p.y-=ny*cQ;
-  const vn=P.vx*nx+P.vy*ny;if(vn<0){P.vx-=vn*nx;P.vy-=vn*ny}
-  if(ny>.55){P.gr=true;P.standB=p.b}
+  let cP=pen*wp/wt;const cQ=pen*wq/wt;
+  if(P.vy<-1.5){if(topP>pbot+.06)continue}
+  else{if(cP>P.lift)cP=Math.max(0,P.lift);P.lift-=cP}
+  P.y+=cP;p.y-=cQ;
+  if(P.vy<0)P.vy=0;P.gr=true;P.standB=p.b;
  }
 }
 const SUB=2,ITER=4;
@@ -623,7 +675,7 @@ function substep(h){
  const g=G*h*h,mx=.22;
  for(const p of parts){
   if(p.im===0){p.px=p.x;p.py=p.y;continue}
-  const fl=p.b.kind==='fluid',dm=fl?.999:.9995;
+  const fl=p.b.kind==='fluid',dm=fl?.996:.9995;
   let vx=(p.x-p.px)*dm,vy=(p.y-p.py)*dm;vy+=g;if(p.up)vy+=p.up*h*h;
   const sp=vx*vx+vy*vy;if(sp>mx*mx){const k=mx/Math.sqrt(sp);vx*=k;vy*=k}
   p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy;
@@ -638,6 +690,10 @@ function substep(h){
   solveCons();solveLRA();
   for(const b of bodies)if(b.kind==='rigid')shapeMatch(b);
  }
+ // 粘性：近くの墨水同士は速さをそろえる（弾けずドロっと流れる）
+ for(let i=0;i<pairs.length;i+=2){const a=pairs[i],b=pairs[i+1];if(a.b.kind!=='fluid'||b.b.kind!=='fluid')continue;
+  const dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r+.32;if(dx*dx+dy*dy>rr*rr)continue;
+  const ux=((b.x-b.px)-(a.x-a.px))*.07,uy=((b.y-b.py)-(a.y-a.py))*.07;a.px-=ux;a.py-=uy;b.px+=ux;b.py+=uy}
  // 描きたての墨は勢いを殺して馴染ませる（めり込み解消で弾け飛ばないように）
  for(const b of bodies)if(time-b.born<.3&&b.kind!=='fluid')for(const p of b.parts){p.px=p.x-(p.x-p.px)*.35;p.py=p.y-(p.y-p.py)*.35}
  // 静止摩擦：地面に触れてほぼ止まっている剛体は接線方向に滑らせない
@@ -723,7 +779,8 @@ function buildPiece(pts,k,grp){
  for(const run of runs){
   const cl=CLS[run.cls],r0=clamp(cl.r*k,.045,.42);
   const sp=run.cls==='rope'?Math.max(.11,.2*k):r0*.95;
-  const rs=run.pts.length>1?resample(run.pts,sp):[run.pts[0]];
+  let rs=run.pts.length>1?resample(run.pts,sp):[run.pts[0]];
+  if(run.cls!=='rope'){const kept=[];for(const q of rs){if(!kept.some(o=>Math.hypot(o.x-q.x,o.y-q.y)<sp*.6))kept.push(q);else{const o=kept.find(o=>Math.hypot(o.x-q.x,o.y-q.y)<sp*.6);o.dw=Math.max(o.dw||0,q.dw||0)}}rs=kept}
   const kind=run.cls==='rope'?'rope':'rigid';
   const b=newBody(kind,run.cls,k,grp);
   for(const q of rs){const dw=run.cls==='rope'?0:(q.dw||0);const r=Math.min(.5,r0*(1+dw*.6));addPart(b,q.x,q.y,r,cl.m*k*k*(1+dw)*(1+dw))}
@@ -808,7 +865,7 @@ function startStage(n){
  parts=[];bodies=[];cons=[];lras=[];groups=[];fx=[];stroke=null;
  ink=L.ink;inkMax=L.ink+L.stoneTotal;sealsLeft={...L.seals};armed=null;inkUsed=0;sealsUsed=0;cleared=false;
  P.x=L.start.x;P.y=L.start.y;P.vx=P.vy=0;P.face=1;respawn={...L.start};
- pan={x:0,y:0};zMin=L.scales.includes('near')?.45:.9;zMax=L.scales.includes('far')?2.2:1.15;zoom=clamp(n>=71&&n<=80?.72:1,zMin,zMax);shake=0;deathT=0;bannerT=3;
+ pan={x:0,y:0};zMin=L.zMin||(L.scales.includes('near')?.45:.9);zMax=L.scales.includes('far')?2.2:1.15;zoom=clamp(n>=71&&n<=80?.72:1,zMin,zMax);shake=0;deathT=0;bannerT=3;
  cam.x=P.x;cam.y=P.y+1.2;
  rebuildSolids();revealInit();BG.build(L);
  showScreen('play');buildSealUI();setDraw(drawMode,true);updateZoomInd();updateHUD();
@@ -842,9 +899,9 @@ function stageClear(){
  const cn=stageN,cL=L;
  setTimeout(()=>{
   if(stageN!==cn||L!==cL)return;
-  const last=stageN>=100;
+  const last=stageN>=120;
   modal('成就',`<div class="bigseal">済</div><div style="text-align:center">其の${stageN}「${L.name}」突破<br>使った墨：${inkUsed.toFixed(1)}　押した朱印：${sealsUsed}${prev?'':'<br><b>新たな巻が開いた</b>'}</div>`+
-   (last?'<p style="text-align:center"><b>百の試練、全て成就。</b><br>墨と朱の道を極めた。</p>':''),
+   (last?'<p style="text-align:center"><b>百二十の試練、全て成就。</b><br>墨と朱の道を極めた。</p>':''),
    last?[['巻物へ',()=>{buildSelect();showScreen('select')},'red'],['もう一度',()=>startStage(stageN)]]
    :[['次へ',()=>startStage(stageN+1),'red'],['巻物へ',()=>{buildSelect();showScreen('select')}],['もう一度',()=>startStage(stageN)]]);
  },900);
@@ -1166,6 +1223,7 @@ function drawItems(vx0,vx1){
     ctx.strokeStyle='rgba(201,64,42,.6)';ctx.lineWidth=.04;ctx.beginPath();ctx.arc(it.x,y,.75+Math.sin(time*3)*.06,0,TAU);ctx.stroke()}break;
    case'hook':ctx.strokeStyle='#222';ctx.lineWidth=.06;ctx.beginPath();
     if(it.post){ctx.moveTo(it.x,it.y-.4);ctx.lineTo(it.x,it.y+.9);ctx.stroke();ctx.lineWidth=.12;ctx.beginPath();ctx.moveTo(it.x,it.y-.9);ctx.lineTo(it.x,it.y+.7);ctx.stroke()}
+    else if(it.sky&&L.ceilY){ctx.setLineDash([.12,.07]);ctx.moveTo(it.x,it.y+.17);ctx.lineTo(it.x,L.ceilY);ctx.stroke();ctx.setLineDash([])}
     else{ctx.moveTo(it.x,it.y+.17);ctx.lineTo(it.x,it.y+.6);ctx.stroke()}
     ctx.strokeStyle=it.used?'#111':'#333';ctx.lineWidth=.07;ctx.beginPath();ctx.arc(it.x,it.y,.17,0,TAU);ctx.stroke();
     if(!it.used){ctx.strokeStyle=`rgba(201,64,42,${.35+.25*Math.sin(time*4)})`;ctx.lineWidth=.04;ctx.beginPath();ctx.arc(it.x,it.y,.42,0,TAU);ctx.stroke()}break;
@@ -1212,8 +1270,9 @@ function drawBodies(){
  for(const b of bodies){
   if(!b.alive)continue;const ps=b.parts;if(!ps.length)continue;
   if(b.kind==='fluid'){
-   ctx.fillStyle=b.elec?'rgba(150,60,40,.25)':'rgba(70,82,92,.28)';ctx.beginPath();for(const p of ps){ctx.moveTo(p.x+p.r*1.9,p.y);ctx.arc(p.x,p.y,p.r*1.9,0,TAU)}ctx.fill();
-   ctx.fillStyle='rgba(35,42,50,.55)';ctx.beginPath();for(const p of ps){ctx.moveTo(p.x+p.r,p.y);ctx.arc(p.x,p.y,p.r,0,TAU)}ctx.fill();
+   ctx.fillStyle=b.elec?'rgba(150,60,40,.22)':'rgba(40,46,54,.22)';ctx.beginPath();for(const p of ps){ctx.moveTo(p.x+p.r*2.5,p.y);ctx.arc(p.x,p.y,p.r*2.5,0,TAU)}ctx.fill();
+   ctx.fillStyle='rgba(22,26,32,.5)';ctx.beginPath();for(const p of ps){ctx.moveTo(p.x+p.r*1.55,p.y);ctx.arc(p.x,p.y,p.r*1.55,0,TAU)}ctx.fill();
+   ctx.fillStyle='rgba(230,235,240,.18)';ctx.beginPath();for(const p of ps){ctx.moveTo(p.x+p.r*.5,p.y+p.r*.6);ctx.arc(p.x-p.r*.3,p.y+p.r*.6,p.r*.5,0,TAU)}ctx.fill();
    if(b.elec&&Math.random()<.4)elecArc(ps);
    continue;
   }
@@ -1488,7 +1547,7 @@ $('#bReset').onclick=()=>{AU.init();startStage(stageN)};
 $('#bMenu').onclick=()=>{AU.init();openMenu()};
 $('#bDraw').addEventListener('pointerdown',e=>{e.preventDefault();AU.init();setDraw(!drawMode)});
 $('#tStart').onclick=()=>{AU.init();buildSelect();showScreen('select');
- let first=1;while(first<100&&save.cleared[first])first++;setTimeout(()=>{const t=document.querySelectorAll('.st')[first-1];if(t)t.scrollIntoView({block:'center'})},30)};
+ let first=1;while(first<120&&save.cleared[first])first++;setTimeout(()=>{const t=document.querySelectorAll('.st')[first-1];if(t)t.scrollIntoView({block:'center'})},30)};
 $('#tHelp').onclick=()=>{AU.init();showHelp()};
 $('#sBack').onclick=()=>showScreen('title');
 $('#sHelp').onclick=()=>showHelp();
