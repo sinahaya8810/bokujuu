@@ -112,7 +112,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
   <div id="seals"></div>
  </div>
  <div id="hudR">
-  <button class="hb" id="bUndo">戻</button>
   <button class="hb" id="bHint">ヒント</button>
   <button class="hb" id="bReset">⟲</button>
   <button class="hb" id="bMenu">≡</button>
@@ -290,11 +289,11 @@ function resize(){
    ========================================================= */
 const CHAPTERS=[
  {t:'第一巻　基本・遠近法',s:'描いた墨は形になる。引いて描けば太く大きく、寄って描けば細く小さく。',
-  tip:'<b>操作</b><br>移動：A/D・←→（画面左下の◀▶）／跳躍：Space・W（画面右下の「跳」）<br>描く：マウスまたは指で画面をなぞる。描き終えた墨は重さと形を持つ。<br>R：やり直し　U：一手戻す（墨は返る）　H：ヒント<br><br><b>筆（画面下）</b>：押すと「入」になり、なぞった所に墨が引ける。「切」の間はドラッグで見渡すだけなので、誤って描かない。<br><br><b>遠近（2本指でピンチ／PCはホイール）</b><br>筆の太さは画面上で常に同じ。<br>画面を<b>引いて（縮小して）</b>描く → 世界では<b>太く大きな</b>墨になる。墨は指でなぞった長さ分しか減らないので、少ない墨で大きな橋が作れる。<br>画面を<b>寄って（拡大して）</b>描く → <b>細く小さな</b>墨になり、狭い隙間に入る。'},
+  tip:'<b>操作</b><br>移動：A/D・←→（画面左下の◀▶）／跳躍：Space・W（画面右下の「跳」）<br>描く：マウスまたは指で画面をなぞる。描き終えた墨は重さと形を持つ。<br>R：やり直し　H：ヒント<br>一度描いた墨は戻せない。墨が足りなくなったら⟲でやり直し<br><br><b>筆（画面下）</b>：押すと「入」になり、なぞった所に墨が引ける。「切」の間はドラッグで見渡すだけなので、誤って描かない。<br><br><b>遠近（2本指でピンチ／PCはホイール）</b><br>筆の太さは画面上で常に同じ。<br>画面を<b>引いて（縮小して）</b>描く → 世界では<b>太く大きな</b>墨になる。墨は指でなぞった長さ分しか減らないので、少ない墨で大きな橋が作れる。<br>画面を<b>寄って（拡大して）</b>描く → <b>細く小さな</b>墨になり、狭い隙間に入る。'},
  {t:'第二巻　墨の濃淡・振り子',s:'ゆっくり＝濃墨の重り、素早く＝淡墨の紐。振り子は必ず一筆で。',
   tip:'<b>墨の濃淡（描く速さで変わる）</b><br>ゆっくり描く → <b>濃墨</b>：黒く太く<b>重い</b>。踏板や重りに。指を止めて長押しすると墨が溜まり、さらに重くなる。<br>素早く描く → <b>淡墨</b>：灰色の細い<b>紐</b>。軽く安いが脆い（長く乗ると千切れる）。<br><br><b>振り子は一筆書き</b><br>天井の輪（フック）から描き始め、<b>素早く払って紐</b>→指を離さず<b>ゆっくり丸を描いて重り</b>。離すと紐の先の重りが振れ、ひびの壁を壊す。別々に描いた線はつながらない。'},
  {t:'第三巻　朱印「浮」',s:'重力を消し、空中にピタリと固定する。',
-  tip:'<b>朱印「浮」</b>：墨の重力を消し、その位置に固定する。<br>・印を選んでから描く → 描き終えた瞬間に押される。<br>・描いた後に印を選び、墨をタップしても押せる。<br>浮かせた墨から紐を描き始めると、そこが振り子の<b>支点</b>になる。朱印には回数制限がある。'},
+  tip:'<b>朱印「浮」</b>：墨の重力を消し、その位置に固定する。<br>・印を選んでから描く → 描き終えた瞬間に押される。<br>・描いた後に印を選び、墨をタップしても押せる。<br>浮かせた墨から紐を描き始めると、そこが振り子の<b>支点</b>になる。<br>浮かせた横線を「三」の字のように重ねれば、縦穴も登れる（墨は下からすり抜けて上に乗れる）。朱印には回数制限がある。'},
  {t:'第四巻　朱印「炎」',s:'燃え上がる墨。ツタを焼き、上昇気流を生む。',
   tip:'<b>朱印「炎」</b>：墨が燃え上がる（約9秒）。<br>・ツタや木の壁に触れると焼き切る。<br>・炎の上には<b>上昇気流</b>が立ち、中に入ると体が浮く。淡墨の紐も舞い上がる。<br>・紐を燃やすと千切れる。「浮」＋「炎」は長く燃える灯になる。'},
  {t:'第五巻　朱印「水」',s:'墨が水になり、隙間へ流れ込み、炎を消す。',
@@ -339,7 +338,7 @@ const HAND={
 11:{name:'濃墨の重み',ink:7,mods:[['flat',{len:2}],['pit',{heavy:1}]],
  hint:'ここからは描く速さで墨が変わる。<b>ゆっくり</b>＝黒い濃墨（重い）、<b>素早く</b>＝灰色の淡墨の紐（軽い）。この踏板は重い濃墨でしか沈まない。くぼみの上でゆっくり丸を描こう（指を止めて長押しすると墨が溜まってさらに重くなる）。'},
 12:{name:'淡墨の紐',ink:8,mods:[['flat',{len:2}],['crackHook',{}]],
- hint:'天井の輪（フック）から描き始め、<b>左へ素早く払って紐</b>を作り、<b>指を離さずにそのままゆっくり丸を描いて重り</b>にする。一筆で描けば振り子になり、勢いでひびの壁が砕ける。紐の長さは輪から壁までの距離より長く。床から3分の2の高さまでの<b>灰色の区域</b>には描けない。'},
+ hint:'壁の手前の床にもひびがある。上から重い墨を落とすと床が割れて進めなくなる。天井の輪（フック）から描き始め、<b>左へ素早く払って紐</b>を作り、<b>指を離さずにそのままゆっくり丸を描いて重り</b>にする。一筆で描けば振り子になり、勢いでひびの壁が砕ける。紐の長さは輪から壁までの距離より長く。床から3分の2の高さまでの<b>灰色の区域</b>には描けない。'},
 13:{name:'紐の吊り橋',ink:6,mods:[['flat',{len:2}],['ropeBridge',{w:8}]],
  hint:'左の輪から右の輪まで、<b>素早く一筆</b>で線を引くと紐の吊り橋になる。淡墨は脆く、長く乗ると千切れるので一気に渡ろう。'},
 14:{name:'振り子と扉',ink:12,mods:[['crackHook',{}],['pit',{heavy:1}]],
@@ -360,8 +359,8 @@ const HAND={
  hint:'朱印「浮」を選んでから小さな足場を描くと、描き終えた瞬間に空中に固定される。飛び石のように並べて谷を渡ろう。'},
 22:{name:'宙の支点',ink:8,seals:{fu:2},mods:[['floatAnchor',{}]],
  hint:'フックが無い。「浮」を選んで壁の左上の空中に小さな点を描き、支点を作る。次に<b>その点から</b>一筆で紐→重りの振り子を描こう。'},
-23:{name:'天空の階',ink:7.5,seals:{fu:4},mods:[['up',{h:7,len:6}]],
- hint:'坂を描くには墨が足りない。「浮」の足場を階段のように少しずつ高く置き、跳び移っていこう。'},
+23:{name:'三の字の階',ink:8,seals:{fu:5},mods:[['shaft',{h:7,w:2.6,len:5}]],
+ hint:'左右を壁に挟まれた縦穴。斜めの坂は急すぎて登れず、壁はつるつるで挟んだ墨も滑り落ちる。<b>「浮」を選んで短い横線</b>を描き、その少し上（跳べる高さ）にまた横線…と「三」の字のように重ねよう。墨は下からすり抜けるので、真下から跳べば上の線に乗れる。'},
 24:{name:'宙吊りの振り子',ink:12,seals:{fu:2},mods:[['gap',{w:7}],['floatAnchor',{}]],
  hint:'引いて橋を架け、「浮」の支点から一筆の振り子を。'},
 25:{name:'浮の総仕上げ',ink:10,seals:{fu:6},mods:[['floatSteps',{w:11}],['stone',{amt:8}],['floatAnchor',{}],['up',{h:3}]],
@@ -388,9 +387,9 @@ const HAND={
  hint:'逆T字、吊り階段、振り子、U字。墨の配分を先に考えよう。'}
 };
 
-const MHINT={skyT:'吊り足場：輪から素早く下へ紐→止めずにゆっくり少し下（軸）→左→右と「逆T字」に。軸があると傾かない',skyU:'二つの輪：輪から素早く下へ紐→ゆっくり横に板→素早く上へ紐で隣の輪へ（U字の吊り橋）',skyStairs:'吊り階段：輪ごとに逆T字の足場を吊るし、少しずつ高く',pillars:'柱の連なり：柱から柱へ斜めの橋を架けて登る（引ける倍率に限りあり）',up:'段差：斜めに線を引いて坂に（画面を引いて描けば墨が節約できる）',gap:'谷：ピンチで画面を引き、向こう岸まで橋を描く',
+const MHINT={shaft:'縦穴：「浮」の横線を「三」の字のように少しずつ上へ重ね、下から跳んで乗る（墨は下からすり抜ける）。壁はつるつるで斜めの墨は滑り落ちる',skyT:'吊り足場：輪から素早く下へ紐→止めずにゆっくり少し下（軸）→左→右と「逆T字」に。軸があると傾かない',skyU:'二つの輪：輪から素早く下へ紐→ゆっくり横に板→素早く上へ紐で隣の輪へ（U字の吊り橋）',skyStairs:'吊り階段：輪ごとに逆T字の足場を吊るし、少しずつ高く',pillars:'柱の連なり：柱から柱へ斜めの橋を架けて登る（引ける倍率に限りあり）',up:'段差：斜めに線を引いて坂に（画面を引いて描けば墨が節約できる）',gap:'谷：ピンチで画面を引き、向こう岸まで橋を描く',
  slot:'細い隙間の踏板：ピンチで寄って細く描いて差し込む',pit:'くぼみの踏板：ゆっくり描いた濃墨の塊を落とす',pitM:'くぼみの踏板：墨の塊を落とす',
- crackHook:'ひびの壁：輪から素早く払って紐→止めずにゆっくり重り（一筆）。振り子で壊す（灰色の区域には描けない）',ropeBridge:'吊り橋：輪から輪へ素早く一筆。乗りすぎると千切れる',
+ crackHook:'ひびの壁：輪から素早く払って紐→止めずにゆっくり重り（一筆）。振り子で横から壊す（床のひびは上から落とすと割れる・灰色の区域には描けない）',ropeBridge:'吊り橋：輪から輪へ素早く一筆。乗りすぎると千切れる',
  floatSteps:'大きな谷：「浮」を選んで小さな足場を描き、飛び石に',floatAnchor:'輪の無いひび壁：「浮」で空中に点→そこから一筆の振り子',
  vine:'ツタ・木の壁：すぐ横に墨を置き「炎」で焼き切る',updraft:'高い崖：崖下の墨を「炎」で燃やし、上昇気流に乗る',
  flame:'消えない炎：炎の上か手前に墨を描き「水」で消す',grate:'格子の下の踏板：格子の上で墨を「水」にして流し込む',
@@ -414,6 +413,10 @@ const MODS={
   for(let i=0;i<p.n;i++)b.items.push({t:'hook',x:x0+st*(i+1)-.9,y:b.top+p.rise*(i+1)+3.3,sky:1});
   b.x+=st*(p.n+1)-1.8;b.top+=p.rise*(p.n+1);ground(b,p.len||3);
   need(b,p.n*((3.6*.4+3.4*b.c.rc)/b.c.sd+.6));hint(b,'skyStairs')},
+ shaft(b,p){ground(b,2.5);cp(b);const x0=b.x,w=p.w||2.6;
+  b.rects.push({x:x0,y:b.top+2.5,w:.8,h:60,k:'ceil',slick:1});ground(b,.8+w);
+  b.top+=p.h;ground(b,p.len||4);b.rects[b.rects.length-1].slick=1;
+  const k=Math.ceil(p.h/1.55);need(b,k*1.3*b.c.rc+.8,'fu',k);hint(b,'shaft')},
  pillars(b,p){ground(b,2);cp(b);
   for(let i=0;i<=p.n;i++){b.x+=p.g;b.top+=p.r;ground(b,i<p.n?1.4:3);need(b,(Math.hypot(p.g+.8,p.r)+.8)/b.c.sd*b.c.rc+.5)}
   hint(b,'pillars')},
@@ -428,13 +431,13 @@ const MODS={
  pit(b,p){ground(b,2.5);cp(b);const x0=b.x,w=2.2,d=1.4;rect(b,x0,b.top-14,w,14-d);const id=++b.ids;
   b.items.push({t:'plate',x:x0,y:b.top-d,w,need:p.heavy?12:4,id});b.x+=w;ground(b,2.4);door(b,b.x-1,id);ground(b,3);
   need(b,2.4*b.c.rc+.6);hint(b,p.heavy?'pit':'pitM')},
- crackHook(b,p){ground(b,2);cp(b);const x0=b.x,H=p.hh||5.5;ground(b,7.5);
+ crackHook(b,p){ground(b,2);cp(b);const x0=b.x,H=p.hh||5.5;ground(b,.4);b.items.push({t:'crack',x:x0+.4,y:b.top-1,w:4.2,h:1,floor:1});b.x+=4.2;ground(b,2.9);
   b.items.push({t:'hook',x:x0+1.6,y:b.top+H-.55});rect(b,x0+.6,b.top+H,6.2,40,'ceil');
   b.items.push({t:'crack',x:x0+4.9,y:b.top,w:.8,h:H});b.items.push({t:'nodraw',x:x0-2,y:b.top,w:6.9,h:H*2/3});need(b,2+(H-3)*.4+2.8*b.c.rc+.8);hint(b,'crackHook')},
  ropeBridge(b,p){ground(b,2.5);cp(b);b.items.push({t:'hook',x:b.x-.25,y:b.top+.32,post:1});b.x+=p.w;
   b.items.push({t:'hook',x:b.x+.25,y:b.top+.32,post:1});ground(b,3.5);need(b,(p.w+1)*1.15*.4+1);hint(b,'ropeBridge')},
  floatSteps(b,p){ground(b,2.5);cp(b);b.x+=p.w;ground(b,3.5);const k=Math.max(1,Math.round(p.w/3.4)-1);need(b,k*1.3*b.c.rc+.8,'fu',k);hint(b,'floatSteps')},
- floatAnchor(b,p){ground(b,2);cp(b);const x0=b.x,H=7;ground(b,7.5);b.items.push({t:'crack',x:x0+4.9,y:b.top,w:.8,h:H});b.items.push({t:'nodraw',x:x0-2,y:b.top,w:6.9,h:H*2/3});
+ floatAnchor(b,p){ground(b,2);cp(b);const x0=b.x,H=7;ground(b,.4);b.items.push({t:'crack',x:x0+.4,y:b.top-1,w:4.2,h:1,floor:1});b.x+=4.2;ground(b,2.9);b.items.push({t:'crack',x:x0+4.9,y:b.top,w:.8,h:H});b.items.push({t:'nodraw',x:x0-2,y:b.top,w:6.9,h:H*2/3});
   rect(b,x0+4.6,b.top+H,1.4,40,'ceil');need(b,.8+2+2.8*b.c.rc+.8,'fu',1);hint(b,'floatAnchor')},
  vine(b,p){ground(b,2.5);cp(b);const x0=b.x;b.items.push({t:p.wood?'wood':'vine',x:x0+.9,y:b.top,w:.7,h:4.4});rect(b,x0+.6,b.top+4.4,1.3,40,'ceil');
   ground(b,4);need(b,1.8*b.c.rc+.6,'en',1);hint(b,'vine')},
@@ -451,7 +454,7 @@ const MODS={
 function needOf(m,c){const t=newB(c);MODS[m[0]](t,m[1]);return t.need.ink}
 
 /* ---------------- 自動生成（シード固定・構成的にクリア可能） ---------------- */
-const SEALOF={floatSteps:'fu',floatAnchor:'fu',vine:'en',updraft:'en',flame:'sui',grate:'sui',term:'rai'};
+const SEALOF={shaft:'fu',floatSteps:'fu',floatAnchor:'fu',vine:'en',updraft:'en',flame:'sui',grate:'sui',term:'rai'};
 const GNAMES=[[],[],[],['浮雲','空蝉','霞橋','天梯','宙舞'],['焔','狐火','篝火','烽火','灯明'],['滝壺','雫','漣','潮騒','泉'],
  ['稲妻','迅雷','霹靂','雷鳴','紫電'],['節墨','一滴','渇筆','残墨','惜墨'],['遠山','高楼','雲海','天柱','望楼'],['連環','巡り','輪廻','双璧','四季'],['奥義','極意','皆伝','終焉','墨影'],['吊橋','釣瓶','宙吊','天秤','綱渡'],['天空','雲路','虚空','星梯','墨天']];
 const KNUM='壱弐参肆伍陸漆捌玖拾';
@@ -461,7 +464,7 @@ function genDef(n){
  const R=(a,b)=>a+rng()*(b-a),pick=a=>a[Math.floor(rng()*a.length)];
  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const F={gap:()=>['gap',{w:R(5.5,8.5)}],up:()=>['up',{h:R(2.4,3.6)}],pit:()=>['pit',{heavy:1}],crack:()=>['crackHook',{hh:R(5,6.3)}],
-  rope:()=>['ropeBridge',{w:R(6,9)}],slot:()=>['slot',{}],fsteps:()=>['floatSteps',{w:R(10,13.5)}],anchor:()=>['floatAnchor',{}],
+  rope:()=>['ropeBridge',{w:R(6,9)}],slot:()=>['slot',{}],fsteps:()=>['floatSteps',{w:R(10,13.5)}],shaft:()=>['shaft',{h:R(6,8.5),w:R(2.4,2.9)}],anchor:()=>['floatAnchor',{}],
   vine:()=>['vine',{wood:rng()<.5}],updraft:()=>['updraft',{h:R(6,7.2)}],flame:()=>['flame',{}],grate:()=>['grate',{wheel:rng()<.5}],
   term:()=>['term',{d:R(3,5.5)}],tower:()=>['tower',{h:ch===8?R(9,12.5):R(7,10)}],biggap:()=>['gap',{w:ch===8?R(13,17):R(10,14)}],
   pillars:()=>['pillars',{n:2+(lv>=5?1:0),g:R(3.3,4.3),r:R(2,2.7)}],skyT:()=>['skyT',{w:R(5.6,7.2),hy:R(3,4.5),dy:Math.round(R(-1,1.2)*10)/10}],
@@ -469,7 +472,7 @@ function genDef(n){
  const basic=['gap','up','pit','crack','rope','slot'];
  let req=[],fill=basic,cnt=3,margin=1.5,slack=1,zMin;
  switch(ch){
-  case 3:req=['fsteps','anchor'];cnt=3+(lv>=8?1:0);break;
+  case 3:req=['fsteps','anchor',lv%2?'shaft':pick(basic)];fill=[...basic,'shaft'];cnt=3+(lv>=8?1:0);break;
   case 4:req=[pick(['vine','updraft']),pick(['vine','updraft'])];fill=[...basic,'fsteps','anchor'];cnt=3+(lv>=5?1:0);break;
   case 5:req=[pick(['flame','grate']),pick(['flame','grate'])];fill=[...basic,'vine','updraft','fsteps'];cnt=3+(lv>=5?1:0);break;
   case 6:req=['term',pick(['term','flame','vine'])];fill=[...basic,'grate','updraft','fsteps','anchor'];cnt=3+(lv>=5?1:0);break;
@@ -477,10 +480,10 @@ function genDef(n){
   case 8:req=['tower','pillars',pick(['biggap','fsteps'])];fill=['tower','biggap','fsteps','pillars','anchor','updraft','crack'];cnt=4+(lv>=5?1:0);margin=1.18;slack=0;zMin=.6;break;
   case 12:{const sky=['skyT','skyU','skyStairs'];req=[pick(sky),pick(sky),pick(['crack','updraft','fsteps','vine','anchor'])];fill=[...sky,'skyT','skyU','crack','updraft','fsteps','anchor','vine'];
    cnt=4+(lv>=4?1:0)+(lv>=8?1:0);margin=lv<5?1.3:1.18;slack=lv<5?1:0;break}
-  case 9:{const pool=shuffle(['fsteps','vine','flame','term','updraft','grate','anchor']);const used=new Set();
+  case 9:{const pool=shuffle(['fsteps','vine','flame','term','updraft','grate','anchor','shaft']);const used=new Set();
    for(const m of pool){const s=SEALOF[m];if(!used.has(s)){used.add(s);req.push(m)}if(req.length>=(lv>=5?4:3))break}
    cnt=req.length+1;margin=1.35;break}
-  case 10:req=shuffle(['fsteps','vine','flame','term']).slice(0,3+(lv>=4?1:0));req.push(pick(['crack','anchor']));
+  case 10:req=shuffle([pick(['fsteps','shaft']),'vine','flame','term']).slice(0,3+(lv>=4?1:0));req.push(pick(['crack','anchor']));
    fill=[...basic,'updraft','grate','tower','biggap'];cnt=5+Math.floor(lv/4);margin=1.25;slack=0;break;
  }
  let list=[...req];while(list.length<cnt)list.push(pick(fill));
@@ -518,7 +521,8 @@ function buildLevel(n){
  const rr=mulberry32(n*77+3);
  for(const r of rects){r.edge=[];for(let x=0;x<=r.w+.001;x+=.5)r.edge.push((rr()-.5)*.05)}
  for(const it of b.items){
-  if(it.t==='crack'){it.cl=[];for(let k=0;k<4;k++){const pts=[];let x=it.x+it.w*(.2+rr()*.6),y=it.y+it.h*(.1+k*.22);pts.push([x,y]);for(let j=0;j<4;j++){x+=(rr()-.5)*.5;y+=.15+rr()*.3;pts.push([clamp(x,it.x+.05,it.x+it.w-.05),y])}it.cl.push(pts)}}
+  if(it.t==='crack'&&!it.floor){it.cl=[];for(let k=0;k<4;k++){const pts=[];let x=it.x+it.w*(.2+rr()*.6),y=it.y+it.h*(.1+k*.22);pts.push([x,y]);for(let j=0;j<4;j++){x+=(rr()-.5)*.5;y+=.15+rr()*.3;pts.push([clamp(x,it.x+.05,it.x+it.w-.05),y])}it.cl.push(pts)}}
+  if(it.t==='crack'&&it.floor){it.cl=[];for(let k=0;k<5;k++){const pts=[];let x=it.x+it.w*(.08+k*.2),y=it.y+it.h*(.3+rr()*.5);pts.push([x,y]);for(let j=0;j<4;j++){x+=.12+rr()*.25;y+=(rr()-.5)*.35;pts.push([clamp(x,it.x+.05,it.x+it.w-.05),clamp(y,it.y+.05,it.y+it.h-.05)])}it.cl.push(pts)}}
   if(it.t==='vine'||it.t==='wood'){it.seed=rr()*100}
  }
  const doors={};for(const it of b.items)if(it.t==='door')doors[it.id]=it;
@@ -551,13 +555,14 @@ function shapeMatch(b){
 }
 function rebuildSolids(){
  solids=[];
- for(const r of L.rects)solids.push({x0:r.x,y0:r.y,x1:r.x+r.w,y1:r.y+r.h,k:r.k});
+ for(const r of L.rects)solids.push({x0:r.x,y0:r.y,x1:r.x+r.w,y1:r.y+r.h,k:r.k,slick:r.slick});
  for(const it of L.items){
   const on=(it.t==='door'&&!it.opened)||(it.t==='crack'&&!it.broken)||((it.t==='vine'||it.t==='wood')&&!it.gone)||it.t==='grate';
   if(on)solids.push({x0:it.x,y0:it.y,x1:it.x+it.w,y1:it.y+it.h,k:it.t,ref:it,fp:it.t==='grate'});
  }
 }
 function colPR(p,R,fric){
+ let slick=false;
  const qx=clamp(p.x,R.x0,R.x1),qy=clamp(p.y,R.y0,R.y1);
  const dx=p.x-qx,dy=p.y-qy,d2=dx*dx+dy*dy;
  if(d2>=p.r*p.r)return;
@@ -566,7 +571,8 @@ function colPR(p,R,fric){
  else{const l=p.x-R.x0,r=R.x1-p.x,bt=p.y-R.y0,t=R.y1-p.y,m=Math.min(l,r,bt,t);
   if(m===t){nx=0;ny=1;pen=t+p.r}else if(m===l){nx=-1;ny=0;pen=l+p.r}else if(m===r){nx=1;ny=0;pen=r+p.r}else{nx=0;ny=-1;pen=bt+p.r}}
  p.x+=nx*pen;p.y+=ny*pen;
- const b=p.b;if(b.kind==='rigid'){b.cn++;b.nx+=nx;b.ny+=ny}
+ if(R.slick&&Math.abs(nx)>.6){fric=0;slick=true} // 縦穴の壁はつるつる：斜めに挟んだ墨は滑り落ちる
+ const b=p.b;if(b.kind==='rigid'&&!slick){b.cn++;b.nx+=nx;b.ny+=ny}
  const vx=p.x-p.px,vy=p.y-p.py,vn=vx*nx+vy*ny,tx=vx-vn*nx,ty=vy-vn*ny;
  p.x-=tx*fric;p.y-=ty*fric;
 }
@@ -615,8 +621,11 @@ function collideStatic(first,h){
    if(p.x+p.r<R.x0||p.x-p.r>R.x1||p.y+p.r<R.y0||p.y-p.r>R.y1)continue;
    if(R.ref&&R.ref.broken)continue;
    if(first&&R.k==='crack'&&p.b.cls==='heavy'&&p.b.kind==='rigid'){
-    const v=Math.hypot(p.x-p.px,p.y-p.py)/h;
-    if(v>4.2){breakCrack(R.ref);continue}
+    // ぶつかる向きの速さで判定（壁は横から、床は上から叩いた時だけ割れる）
+    const qx=clamp(p.x,R.x0,R.x1),qy=clamp(p.y,R.y0,R.y1);let nx=p.x-qx,ny=p.y-qy;const d=Math.hypot(nx,ny);
+    if(d<p.r){const vx=(p.x-p.px)/h,vy=(p.y-p.py)/h;let imp;
+     if(d>1e-6){nx/=d;ny/=d;imp=-(vx*nx+vy*ny)}else imp=Math.hypot(vx,vy);
+     if(imp>4.2){breakCrack(R.ref);continue}}
    }
    colPR(p,R,fl?.03:.12);
   }
@@ -906,14 +915,6 @@ function stageClear(){
    :[['次へ',()=>startStage(stageN+1),'red'],['巻物へ',()=>{buildSelect();showScreen('select')}],['もう一度',()=>startStage(stageN)]]);
  },900);
 }
-function undo(){
- for(let i=groups.length-1;i>=0;i--){
-  const g=groups[i];groups.splice(i,1);const alive=g.bodies.filter(b=>b.alive);
-  if(alive.length){alive.forEach(killBody);purge();ink+=g.cost;inkUsed-=g.cost;toast('一手戻した（墨が返った）');updateHUD();return}
- }
- toast('戻せる墨が無い');
-}
-
 /* ---------------- 毎フレームの処理 ---------------- */
 function tick(dt){
  time+=dt;tickN++;
@@ -1450,7 +1451,6 @@ addEventListener('keydown',e=>{
  else if(k==='ArrowRight'||k==='d'||k==='D')keys.right=true;
  else if(k===' '||k==='ArrowUp'||k==='w'||k==='W'){if(!e.repeat)jumpQ=true;e.preventDefault()}
  else if(k==='r'||k==='R')startStage(stageN);
- else if(k==='u'||k==='U'||k==='Backspace'){undo();e.preventDefault()}
  else if('1234'.includes(k)&&k.length===1){const s=SEALS[+k-1];if(L.seals[s]>0)armSeal(armed===s?null:s)}
  else if(k==='f'||k==='F'||k==='b'||k==='B')setDraw(!drawMode);
  else if(k==='+'||k==='='||k===';')setZoom(zoom*1.12);
@@ -1506,7 +1506,7 @@ function modal(t,html,btns){
  $('#modal').classList.remove('hide');
 }
 function closeModal(){$('#modal').classList.add('hide');paused=false}
-function showHint(){modal(`ヒント　其の${stageN}`,L.hint+'<br><br><span style="opacity:.7;font-size:13px">朱印は「選んでから描く」か「選んで墨をタップ」で押せる。U：一手戻す（墨は返る）</span>',[['閉じる',null,'red']])}
+function showHint(){modal(`ヒント　其の${stageN}`,L.hint+'<br><br><span style="opacity:.7;font-size:13px">朱印は「選んでから描く」か「選んで墨をタップ」で押せる。描いた墨は戻せないので、足りなくなったら⟲でやり直し。</span>',[['閉じる',null,'red']])}
 function openMenu(){
  modal('一服',`其の${stageN}「${L.name}」`,[
   ['続ける',null,'red'],['やり直し',()=>startStage(stageN)],
@@ -1523,7 +1523,7 @@ function showHelp(){
  '<b>濃淡</b>（第二巻〜）：ゆっくり＝濃墨（重い）、素早く＝淡墨の紐。長押しで墨溜まり。<br>'+
  '<b>振り子</b>：輪から一筆で「素早く紐→ゆっくり重り」。<br>'+
  '<b>朱印</b>：浮・炎・水・雷（回数制限あり）。選んでから描く／選んで墨をタップ。キー1〜4。<br>'+
- '<b>その他</b>：U 一手戻す、R やり直し、H ヒント、筆が切の時のドラッグ（PCは右ドラッグ・Shift＋ドラッグも）で視点移動。<br><br>'+
+ '<b>その他</b>：R やり直し（描いた墨は戻せない）、H ヒント、筆が切の時のドラッグ（PCは右ドラッグ・Shift＋ドラッグも）で視点移動。<br><br>'+
  '<label style="font-size:13px"><input type="checkbox" id="unl" '+(save.unlockAll?'checked':'')+'> 全ステージを解放する（試遊用）</label>',
  [['閉じる',()=>{const c=document.getElementById('unl');if(c){save.unlockAll=c.checked;persist();buildSelect()}},'red']]);
  const c=document.getElementById('unl');if(c)c.onchange=()=>{save.unlockAll=c.checked;persist();buildSelect()};
@@ -1541,7 +1541,6 @@ function buildSelect(){
   box.appendChild(sec);
  });
 }
-$('#bUndo').onclick=()=>{AU.init();undo()};
 $('#bHint').onclick=()=>{AU.init();showHint()};
 $('#bReset').onclick=()=>{AU.init();startStage(stageN)};
 $('#bMenu').onclick=()=>{AU.init();openMenu()};
